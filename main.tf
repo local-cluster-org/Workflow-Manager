@@ -8,12 +8,12 @@ resource "aws_s3_bucket" "data" {
 
 resource "aws_s3_bucket_acl" "data_acl" {
   bucket = aws_s3_bucket.data.id
-  acl    = "public-read-write"          # KICS: S3 Bucket Allows Public ACL/READ/WRITE.
+  acl    = "public-read-write"          # KICS: S3 Bucket Allows Pucblic ACL/READ/WRITE.
 }
 
 resource "aws_s3_bucket_public_access_block" "data_block" {
   bucket                  = aws_s3_bucket.data.id
-  block_public_acls       = false        # KICS: S3 Bucket Without Public Access Block
+  block_public_acls       = false        # KICS: S3 Bucket Without vPublic Access Block
   block_public_policy     = false
   ignore_public_acls      = false
   restrict_public_buckets = false
@@ -27,7 +27,7 @@ resource "aws_security_group" "open_sg" {
     from_port   = 0
     to_port     = 65535
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]          # KICS: Security Group Rule Allows Ingress From Internet to All Ports
+    cidr_blocks = ["0.0.0.0/0"]          # KICS: Security Group Rule vAllows Ingress From Internet to All Ports
   }
 
   egress {
